@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Activité 1b — Vrai ou Faux : le cadre général de l'exécution forcée</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Karla:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#16243B; --blue:#1F4E79; --blue-2:#2E75B6; --paper:#F5F2EB;
+    --card:#FFFFFF; --ink:#1d2733; --muted:#5d6b7a; --line:#e3ddd0; --gold:#B08D57;
+    --ok:#2F7A4F; --ok-bg:#EAF4ED; --ko:#B23B3B; --ko-bg:#FAEDED;
+    --amber:#B5852A; --amber-bg:#FBF1DC;
+    --shadow:0 1px 2px rgba(22,36,59,.05),0 8px 24px rgba(22,36,59,.06);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:'Karla',-apple-system,system-ui,sans-serif;background:var(--paper);color:var(--ink);line-height:1.6;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:820px;margin:0 auto;padding:28px 20px 64px}
+  .card-main{background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);overflow:hidden}
+
+  .header{background:var(--navy);color:#fff;padding:30px 34px}
+  .chapter-tag{display:inline-block;background:rgba(255,255,255,.14);color:#e9eef6;padding:5px 13px;border-radius:99px;font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;margin-bottom:14px}
+  .chapter-tag span{color:var(--gold)}
+  .header h1{font-family:'Fraunces',Georgia,serif;font-weight:600;font-size:clamp(23px,4.2vw,33px);line-height:1.14;letter-spacing:-.01em;margin-bottom:8px}
+  .header p{font-size:14px;color:#b9c4d4}
+  .gold-rule{height:3px;width:60px;background:var(--gold);border:0;margin:16px 0 0}
+
+  .body{padding:30px 34px}
+
+  /* Identité */
+  .identity{text-align:center;padding:14px 0}
+  .identity h2{font-family:'Fraunces',serif;font-weight:600;font-size:21px;color:var(--navy);margin-bottom:8px}
+  .identity p.sub{color:var(--muted);margin-bottom:26px;font-size:14.5px}
+  .form-group{margin-bottom:16px;text-align:left;max-width:420px;margin-left:auto;margin-right:auto}
+  .form-group label{display:block;font-size:13px;font-weight:700;color:var(--navy);margin-bottom:6px;letter-spacing:.02em}
+  .form-group input{width:100%;padding:12px 14px;border:1.5px solid var(--line);border-radius:9px;font-size:15px;font-family:'Karla',sans-serif;transition:border-color .2s;background:#fdfcf9}
+  .form-group input:focus{outline:none;border-color:var(--blue-2)}
+
+  .btn{cursor:pointer;font-family:'Karla',sans-serif;font-weight:700;font-size:15px;letter-spacing:.03em;border-radius:10px;transition:transform .12s ease,box-shadow .15s ease,filter .15s ease,background .15s}
+  .btn-primary{background:var(--blue);color:#fff;border:none;padding:13px 34px;margin:6px}
+  .btn-primary:hover:not(:disabled){transform:translateY(-2px);box-shadow:0 8px 20px rgba(31,78,121,.28)}
+  .btn-primary:disabled{opacity:.45;cursor:not-allowed}
+  .btn-gold{background:var(--gold);color:var(--navy)}
+  .btn-gold:hover:not(:disabled){filter:brightness(1.06);transform:translateY(-2px)}
+  .btn-secondary{background:#fff;color:var(--blue);border:1.5px solid var(--blue);padding:11px 28px;margin:6px}
+  .btn-secondary:hover:not(:disabled){background:#f0f4f9}
+  .btn-secondary:disabled{opacity:.4;cursor:not-allowed;border-color:#bbb;color:#bbb}
+
+  /* Stagiaire bar */
+  .stagiaire-bar{background:#efeadf;padding:11px 34px;border-bottom:1px solid var(--line);font-size:13px;color:var(--muted);display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+  .stagiaire-bar strong{color:var(--navy)}
+
+  /* Rappel juridique */
+  .rappel{background:#f7f4ec;border:1px solid var(--line);border-left:4px solid var(--blue-2);border-radius:10px;padding:15px 18px;margin-bottom:22px;font-size:13px;line-height:1.55;color:#3a4654}
+  .rappel h3{font-size:12px;color:var(--blue);margin-bottom:9px;text-transform:uppercase;letter-spacing:.1em;font-weight:700}
+  .rappel ul{list-style:none}
+  .rappel li{margin-bottom:7px;padding-left:16px;position:relative}
+  .rappel li::before{content:"";position:absolute;left:0;top:9px;width:6px;height:6px;border-radius:50%;background:var(--gold)}
+  .rappel b{color:var(--navy)}
+  .ref-i{color:var(--blue);font-weight:600}
+
+  .consigne{background:#fff;border:1px solid var(--line);border-left:4px solid var(--gold);border-radius:10px;padding:12px 16px;margin-bottom:22px;font-size:13.5px;line-height:1.5;color:#3a4654}
+  .consigne b{color:var(--navy)}
+
+  /* Progress */
+  .meta{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:22px}
+  .progress{flex:1;min-width:180px}
+  .progress .track{height:8px;background:#e6e0d3;border-radius:99px;overflow:hidden}
+  .progress .fill{height:100%;width:0;background:var(--blue-2);border-radius:99px;transition:width .4s cubic-bezier(.2,.7,.2,1)}
+  .progress .plabel{font-size:12.5px;color:var(--muted);margin-top:6px}
+  .scorepill{font-family:'Fraunces',serif;font-weight:600;color:var(--navy);background:#fff;border:1px solid var(--line);border-radius:99px;padding:7px 15px;font-size:14.5px}
+  .scorepill b{color:var(--blue);font-size:17px}
+
+  /* Questions */
+  .q{background:#fff;border:1px solid var(--line);border-radius:13px;padding:20px 22px;margin-bottom:16px;box-shadow:var(--shadow);opacity:0;transform:translateY(10px);animation:rise .45s cubic-bezier(.2,.7,.2,1) forwards}
+  @keyframes rise{to{opacity:1;transform:none}}
+  .q-top{display:flex;gap:13px;align-items:flex-start}
+  .num{flex:none;width:32px;height:32px;border-radius:50%;background:var(--navy);color:#fff;font-family:'Fraunces',serif;font-weight:600;display:flex;align-items:center;justify-content:center;font-size:14px;margin-top:1px}
+  .stmt{font-size:16px;color:var(--ink);font-weight:500;line-height:1.5}
+  .choices{display:flex;gap:11px;margin:16px 0 0 45px}
+  @media(max-width:520px){.choices{margin-left:0}}
+  .vf{flex:1;cursor:pointer;font-family:'Karla';font-weight:700;font-size:15px;letter-spacing:.03em;padding:12px 10px;border-radius:10px;border:1.5px solid var(--line);background:#fff;color:var(--navy);transition:transform .12s,border-color .15s,background .15s}
+  .vf:hover:not(.locked){border-color:var(--blue-2);transform:translateY(-1px)}
+  .vf .ic{font-style:normal;margin-right:7px}
+  .vf.chosen{border-color:var(--blue);background:#eef3f9;color:var(--blue)}
+  .vf.locked{cursor:default}
+  .vf.sel-ok{background:var(--ok-bg);border-color:var(--ok);color:var(--ok)}
+  .vf.sel-ko{background:var(--ko-bg);border-color:var(--ko);color:var(--ko)}
+  .vf.reveal-ok{border-color:var(--ok);color:var(--ok)}
+  .vf.dim{opacity:.4}
+  .fb{margin:14px 0 0 45px;border-left:3px solid var(--line);padding:0 0 0 15px;font-size:14px;color:var(--muted);max-height:0;overflow:hidden;opacity:0;transition:max-height .4s,opacity .35s}
+  @media(max-width:520px){.fb{margin-left:0}}
+  .fb.show{max-height:340px;opacity:1;padding-top:2px;padding-bottom:2px}
+  .fb .verdict{font-weight:700}
+  .fb.good{border-color:var(--ok)} .fb.good .verdict{color:var(--ok)}
+  .fb.bad{border-color:var(--ko)} .fb.bad .verdict{color:var(--ko)}
+  .fb .ref{display:inline-block;margin-top:7px;font-size:12.5px;color:var(--blue);background:#eef3f9;border-radius:6px;padding:3px 9px;font-weight:600}
+
+  .actions{margin-top:22px;text-align:center}
+
+  /* Résultat */
+  .result-screen{text-align:center;padding:20px 0}
+  .score-circle{width:128px;height:128px;border-radius:50%;margin:0 auto 18px;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;box-shadow:0 8px 24px rgba(22,36,59,.18)}
+  .score-circle.excellent{background:var(--ok)}
+  .score-circle.good{background:var(--blue)}
+  .score-circle.average{background:var(--amber)}
+  .score-circle.poor{background:var(--ko)}
+  .score-circle .sv{font-family:'Fraunces',serif;font-size:30px;font-weight:600}
+  .score-circle .sl{font-size:12px;opacity:.95;margin-top:2px;letter-spacing:.05em}
+  .result-msg{font-family:'Fraunces',serif;font-size:20px;font-weight:600;margin-bottom:8px;color:var(--navy)}
+  .result-detail{color:var(--muted);font-size:14px;margin-bottom:22px;max-width:54ch;margin-left:auto;margin-right:auto}
+  .pdf-info{background:var(--amber-bg);border-left:4px solid var(--amber);padding:12px 16px;border-radius:8px;text-align:left;font-size:13px;color:#6d4c00;margin:18px 0}
+  .pdf-info strong{display:block;margin-bottom:4px}
+  .note{background:#eef3f9;border-left:4px solid var(--blue-2);padding:12px 16px;border-radius:8px;text-align:left;font-size:13px;color:var(--blue);margin:16px 0;line-height:1.5}
+
+  footer{margin-top:26px;text-align:center;font-size:12px;color:#9a9384;letter-spacing:.04em}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="card-main">
+    <div class="header">
+      <div class="chapter-tag">TMK Performances · Concilian — Module 2 <span>/</span> Activité 1b</div>
+      <h1>Vrai ou Faux&nbsp;: le cadre général de l'exécution forcée</h1>
+      <p>Acteurs · Biens saisissables · Conditions de la créance</p>
+      <hr class="gold-rule">
+    </div>
+
+    <!-- ÉCRAN 1 : Identité -->
+    <div id="screen-identity" class="body">
+      <div class="identity">
+        <h2>Avant de commencer</h2>
+        <p class="sub">Renseignez vos informations pour personnaliser votre attestation de fin d'exercice.</p>
+        <div class="form-group">
+          <label for="nom">Nom</label>
+          <input type="text" id="nom" placeholder="Votre nom de famille" autocomplete="family-name">
+        </div>
+        <div class="form-group">
+          <label for="prenom">Prénom</label>
+          <input type="text" id="prenom" placeholder="Votre prénom" autocomplete="given-name">
+        </div>
+        <button class="btn btn-primary" id="btn-start" disabled onclick="startQuiz()">Commencer l'exercice</button>
+      </div>
+    </div>
+
+    <!-- ÉCRAN 2 : Exercice -->
+    <div id="screen-quiz" style="display:none;">
+      <div class="stagiaire-bar">
+        <span>Stagiaire&nbsp;: <strong id="stagiaire-name"></strong></span>
+        <span id="date-quiz"></span>
+      </div>
+      <div class="body">
+        <div class="rappel">
+          <h3>Rappel — à garder en tête</h3>
+          <ul>
+            <li><b>Le juge de l'exécution (JEX)</b> tranche les difficultés de l'exécution mais ne peut ni modifier le dispositif ni suspendre la décision <span class="ref-i">(R. 121-1)</span>. Appel sous 15 jours, non suspensif <span class="ref-i">(R. 121-19)</span>.</li>
+            <li><b>Le commissaire de justice</b> (fusion huissiers / commissaires-priseurs depuis le 1ᵉʳ juillet 2022) a le monopole de l'exécution forcée <span class="ref-i">(L. 122-1)</span> et accède directement aux informations administratives et bancaires <span class="ref-i">(L. 152-1 et L. 152-2)</span>.</li>
+            <li><b>Biens saisissables</b>&nbsp;: principe du gage commun <span class="ref-i">(2284 C. civ.)</span> ; exceptions (biens vitaux, créances alimentaires, prestations sociales) et solde bancaire insaisissable égal au RSA <span class="ref-i">(L. 162-2)</span>.</li>
+            <li><b>Conditions de la créance</b>&nbsp;: actuelle, liquide <span class="ref-i">(L. 111-6)</span> et exigible ; seul un titre exécutoire de la liste exhaustive <span class="ref-i">(L. 111-3)</span> autorise l'exécution forcée.</li>
+          </ul>
+        </div>
+        <div class="consigne"><b>🎯 Votre mission&nbsp;:</b> pour chacune des 8 affirmations, indiquez si elle est <b>Vraie</b> ou <b>Fausse</b>. Vous pourrez valider lorsque les 8 auront reçu une réponse&nbsp;; les justifications s'afficheront alors.</div>
+
+        <div class="meta">
+          <div class="progress">
+            <div class="track"><div class="fill" id="fill"></div></div>
+            <div class="plabel" id="plabel">0 / 8 répondu</div>
+          </div>
+          <div class="scorepill">Score&nbsp;: <b id="score">—</b> / 8</div>
+        </div>
+
+        <main id="quiz"></main>
+
+        <div class="actions">
+          <button class="btn btn-primary" id="btn-validate" disabled onclick="validateQuiz()">Valider mes réponses</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ÉCRAN 3 : Résultat -->
+    <div id="screen-result" style="display:none;">
+      <div class="stagiaire-bar">
+        <span>Stagiaire&nbsp;: <strong id="stagiaire-name-2"></strong></span>
+        <span id="date-quiz-2"></span>
+      </div>
+      <div class="body">
+        <div class="result-screen">
+          <div class="score-circle" id="score-circle">
+            <div class="sv" id="score-value">0/8</div>
+            <div class="sl">affirmations</div>
+          </div>
+          <div class="result-msg" id="result-message"></div>
+          <div class="result-detail" id="result-detail"></div>
+
+          <div class="pdf-info">
+            <strong>⚠ Attention</strong>
+            Vous pouvez générer votre attestation au format PDF <u>une seule fois</u>. Après téléchargement, vous pourrez refaire l'exercice, mais aucun nouveau PDF ne pourra être généré pour cette session.
+          </div>
+
+          <div class="actions">
+            <button class="btn btn-gold" id="btn-pdf" onclick="generatePDF()">📄 Télécharger mon attestation PDF</button>
+            <button class="btn btn-secondary" id="btn-restart" onclick="restartQuiz()">↻ Refaire l'exercice</button>
+          </div>
+
+          <div class="note" id="note-after-pdf" style="display:none;">
+            ✓ Votre PDF a été téléchargé. Vous pouvez refaire l'exercice, mais le bouton de génération PDF est désormais désactivé pour cette session.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <footer>TMK Performances · Synthèse pédagogique · Document interne</footer>
+  </div>
+</div>
+
+<script>
+const QUESTIONS = [
+  { s:"Le juge de l'exécution peut modifier le dispositif de la décision qui sert de fondement aux poursuites.",
+    a:false, e:"Le JEX tranche les difficultés et contestations nées de l'exécution, mais il ne peut ni modifier le dispositif de la décision, ni en suspendre l'exécution.", ref:"art. R. 121-1 CPCE" },
+  { s:"Depuis le 1ᵉʳ juillet 2022, l'huissier de justice et le commissaire-priseur judiciaire ont fusionné en une seule profession : le commissaire de justice.",
+    a:true, e:"Le commissaire de justice, issu de cette fusion, détient le monopole des mesures d'exécution forcée et conservatoires.", ref:"art. L. 122-1 CPCE" },
+  { s:"L'appel d'une décision du juge de l'exécution se forme dans un délai de 15 jours et il suspend l'exécution.",
+    a:false, e:"Le délai d'appel est bien de 15 jours à compter de la notification, mais cet appel n'est pas suspensif : l'exécution peut se poursuivre.", ref:"art. R. 121-19 CPCE" },
+  { s:"En principe, tous les biens du débiteur sont saisissables, car ils constituent le gage commun de ses créanciers.",
+    a:true, e:"C'est le principe du gage commun ; les insaisissabilités (biens vitaux, créances alimentaires, immunités…) ne sont que des exceptions.", ref:"art. 2284 C. civ." },
+  { s:"Lors d'une saisie sur un compte bancaire, la totalité du solde disponible peut être appréhendée.",
+    a:false, e:"Un solde bancaire insaisissable (SBI), équivalent au montant forfaitaire du RSA, est automatiquement laissé au débiteur sur son compte.", ref:"art. L. 162-2 CPCE" },
+  { s:"Le commissaire de justice peut accéder directement aux informations administratives et bancaires du débiteur, sans passer par le ministère public.",
+    a:true, e:"Il interroge directement les administrations et les banques (adresse, employeur, comptes) pour localiser le débiteur et ses avoirs.", ref:"art. L. 152-1 et L. 152-2 CPCE" },
+  { s:"Une créance soumise à une condition suspensive non encore réalisée peut faire l'objet d'une mesure d'exécution forcée.",
+    a:false, e:"La créance doit être actuelle : elle ne doit pas être éventuelle. Une condition suspensive non réalisée fait obstacle à l'exécution. Elle doit aussi être liquide et exigible.", ref:"conditions de fond — art. L. 111-6 CPCE" },
+  { s:"Seul un titre exécutoire figurant dans la liste de l'article L. 111-3 du CPCE autorise les mesures d'exécution forcée.",
+    a:true, e:"La liste des titres exécutoires est exhaustive : aucun titre ne peut être admis par analogie.", ref:"art. L. 111-3 CPCE" }
+];
+const TOTAL = QUESTIONS.length;
+
+const state = { nom:"", prenom:"", answers:{}, validated:false, score:0, pdfGenerated:false, dateQuiz:null };
+
+document.getElementById("nom").addEventListener("input", checkIdentity);
+document.getElementById("prenom").addEventListener("input", checkIdentity);
+function checkIdentity(){
+  const n=document.getElementById("nom").value.trim(), p=document.getElementById("prenom").value.trim();
+  document.getElementById("btn-start").disabled = !(n && p);
+}
+
+function startQuiz(){
+  state.nom = document.getElementById("nom").value.trim().toUpperCase();
+  let p = document.getElementById("prenom").value.trim();
+  state.prenom = p.charAt(0).toUpperCase()+p.slice(1).toLowerCase();
+  state.dateQuiz = new Date();
+  const full = state.prenom+" "+state.nom;
+  document.getElementById("stagiaire-name").textContent = full;
+  document.getElementById("stagiaire-name-2").textContent = full;
+  const d = state.dateQuiz.toLocaleDateString("fr-FR",{day:"2-digit",month:"long",year:"numeric"});
+  document.getElementById("date-quiz").textContent = d;
+  document.getElementById("date-quiz-2").textContent = d;
+  document.getElementById("screen-identity").style.display="none";
+  document.getElementById("screen-quiz").style.display="block";
+  render();
+}
+
+const quiz = document.getElementById('quiz');
+function render(){
+  quiz.innerHTML='';
+  QUESTIONS.forEach((q,i)=>{
+    const card=document.createElement('article');
+    card.className='q'; card.style.animationDelay=(i*60)+'ms';
+    card.innerHTML=`
+      <div class="q-top"><div class="num">${i+1}</div><p class="stmt">${q.s}</p></div>
+      <div class="choices">
+        <button class="vf" data-i="${i}" data-v="true"><span class="ic">✓</span>Vrai</button>
+        <button class="vf" data-i="${i}" data-v="false"><span class="ic">✕</span>Faux</button>
+      </div>
+      <div class="fb" id="fb-${i}"></div>`;
+    quiz.appendChild(card);
+  });
+  quiz.querySelectorAll('.vf').forEach(b=>b.addEventListener('click',onPick));
+  update();
+}
+
+function onPick(e){
+  if(state.validated) return;
+  const btn=e.currentTarget, i=+btn.dataset.i, v=btn.dataset.v==='true';
+  state.answers[i]=v;
+  btn.closest('.q').querySelectorAll('.vf').forEach(b=>b.classList.remove('chosen'));
+  btn.classList.add('chosen');
+  update();
+}
+
+function update(){
+  const n=Object.keys(state.answers).length;
+  document.getElementById('fill').style.width=(n/TOTAL*100)+'%';
+  document.getElementById('plabel').textContent=n+' / '+TOTAL+' répondu'+(n>1?'es':'');
+  document.getElementById('btn-validate').disabled=(n!==TOTAL);
+}
+
+function validateQuiz(){
+  if(state.validated) return;
+  state.validated=true;
+  let score=0;
+  QUESTIONS.forEach((q,i)=>{
+    const card=quiz.querySelectorAll('.q')[i];
+    const btns=card.querySelectorAll('.vf');
+    const choice=state.answers[i];
+    const correct=(choice===q.a);
+    if(correct) score++;
+    btns.forEach(b=>{
+      b.classList.add('locked'); b.classList.remove('chosen'); b.disabled=true;
+      const bv=b.dataset.v==='true';
+      if(bv===choice) b.classList.add(correct?'sel-ok':'sel-ko');
+      if(bv===q.a && !correct) b.classList.add('reveal-ok');
+      if(bv!==choice && !(bv===q.a&&!correct)) b.classList.add('dim');
+    });
+    const fb=document.getElementById('fb-'+i);
+    fb.className='fb '+(correct?'good':'bad');
+    const verdict=correct?'Exact.':('Réponse attendue : '+(q.a?'Vrai':'Faux')+'.');
+    fb.innerHTML=`<span class="verdict">${verdict}</span> ${q.e}<br><span class="ref">${q.ref}</span>`;
+    requestAnimationFrame(()=>fb.classList.add('show'));
+  });
+  state.score=score;
+  document.getElementById('score').textContent=score;
+  document.getElementById('btn-validate').disabled=true;
+  showResults();
+}
+
+function showResults(){
+  const score=state.score, pct=Math.round(score/TOTAL*100);
+  document.getElementById('screen-result').style.display='block';
+  document.getElementById('score-value').textContent=score+'/'+TOTAL;
+  const circle=document.getElementById('score-circle'), msg=document.getElementById('result-message'), det=document.getElementById('result-detail');
+  circle.className='score-circle';
+  if(pct>=90){circle.classList.add('excellent');msg.textContent='Sans faute, ou presque !';det.textContent="Les fondamentaux du cadre de l'exécution forcée — acteurs, biens saisissables et conditions de la créance — sont parfaitement en place.";}
+  else if(pct>=70){circle.classList.add('good');msg.textContent='Bon résultat';det.textContent="Bonne maîtrise globale. Relisez les justifications des affirmations manquées pour lever les dernières confusions.";}
+  else if(pct>=50){circle.classList.add('average');msg.textContent='Résultat moyen';det.textContent="Acquis partiels. Reprenez le rappel en haut de l'exercice puis recommencez : ces notions de base conditionnent tout le reste du module.";}
+  else{circle.classList.add('poor');msg.textContent='À retravailler';det.textContent="Revoyez la vidéo I et les justifications du quiz (acteurs, biens saisissables, conditions de la créance) avant de recommencer.";}
+  document.getElementById('screen-result').scrollIntoView({behavior:'smooth',block:'start'});
+}
+
+function restartQuiz(){
+  state.answers={}; state.validated=false; state.score=0; state.dateQuiz=new Date();
+  const d=state.dateQuiz.toLocaleDateString("fr-FR",{day:"2-digit",month:"long",year:"numeric"});
+  document.getElementById('date-quiz').textContent=d;
+  document.getElementById('date-quiz-2').textContent=d;
+  document.getElementById('score').textContent='—';
+  document.getElementById('screen-result').style.display='none';
+  render();
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+/* ───────── PDF ───────── */
+function generatePDF(){
+  if(state.pdfGenerated) return;
+  const { jsPDF } = window.jspdf;
+  const doc = new jsPDF({unit:"mm",format:"a4"});
+  const pageW=doc.internal.pageSize.getWidth(), pageH=doc.internal.pageSize.getHeight();
+  const margin=18; let y=0;
+  const NAVY=[22,36,59], BLUE=[31,78,121], GOLD=[176,141,87], OKC=[47,122,79], KOC=[178,59,59];
+
+  const footer=()=>{const tp=doc.internal.getNumberOfPages();for(let i=1;i<=tp;i++){doc.setPage(i);doc.setFont("helvetica","italic");doc.setFontSize(8);doc.setTextColor(150,150,150);doc.text(`Page ${i} / ${tp}  —  TMK Performances · Module 2 · Activité 1b — Cadre général de l'exécution forcée`,pageW/2,pageH-8,{align:"center"});}};
+  const ensure=(h)=>{if(y+h>pageH-18){doc.addPage();y=margin;}};
+
+  doc.setFillColor(...NAVY); doc.rect(0,0,pageW,38,"F");
+  doc.setTextColor(255,255,255); doc.setFont("helvetica","bold"); doc.setFontSize(9);
+  doc.text("TMK PERFORMANCES · CONCILIAN — MODULE 2 · ACTIVITÉ 1b",margin,13);
+  doc.setFontSize(15); doc.text("Attestation — Vrai ou Faux",margin,24);
+  doc.setFont("helvetica","normal"); doc.setFontSize(10);
+  doc.text("Le cadre général de l'exécution forcée",margin,32);
+  y=50;
+
+  doc.setFillColor(239,234,223); doc.rect(margin,y,pageW-2*margin,26,"F");
+  doc.setTextColor(...BLUE); doc.setFont("helvetica","bold"); doc.setFontSize(11); doc.text("Stagiaire",margin+4,y+7);
+  doc.setFont("helvetica","normal"); doc.setTextColor(40,40,40); doc.setFontSize(12); doc.text(`${state.prenom} ${state.nom}`,margin+4,y+15);
+  doc.setFontSize(9); doc.setTextColor(100,100,100);
+  const dS=state.dateQuiz.toLocaleDateString("fr-FR",{day:"2-digit",month:"long",year:"numeric"});
+  const tS=state.dateQuiz.toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit"});
+  doc.text(`Exercice réalisé le ${dS} à ${tS}`,margin+4,y+22);
+  y+=36;
+
+  const pct=Math.round(state.score/TOTAL*100);
+  let col=KOC,lab="À retravailler";
+  if(pct>=90){col=OKC;lab="Excellent";} else if(pct>=70){col=BLUE;lab="Bon résultat";} else if(pct>=50){col=[181,133,42];lab="Moyen";}
+  doc.setFillColor(...col); doc.rect(margin,y,pageW-2*margin,28,"F");
+  doc.setTextColor(255,255,255); doc.setFont("helvetica","bold"); doc.setFontSize(22);
+  doc.text(`${state.score} / ${TOTAL}`,margin+6,y+13);
+  doc.setFontSize(11); doc.text(`(${pct}%)`,margin+6,y+22);
+  doc.setFontSize(13); doc.text(lab,pageW-margin-6,y+17,{align:"right"});
+  y+=38;
+
+  doc.setFillColor(...NAVY); doc.rect(margin,y,pageW-2*margin,9,"F");
+  doc.setTextColor(255,255,255); doc.setFont("helvetica","bold"); doc.setFontSize(11);
+  doc.text("Détail des réponses",margin+4,y+6.2);
+  doc.setFontSize(9); doc.text(`${TOTAL} affirmations`,pageW-margin-4,y+6.2,{align:"right"});
+  y+=12;
+
+  QUESTIONS.forEach((q,i)=>{
+    const choice=state.answers[i], correct=(choice===q.a);
+    const yourLab=choice?"Vrai":"Faux", goodLab=q.a?"Vrai":"Faux";
+    const sLines=doc.splitTextToSize(`${i+1}. ${q.s}`,pageW-2*margin-10);
+    const eLines=doc.splitTextToSize(q.e+"  ("+q.ref+")",pageW-2*margin-10);
+    const h=6+sLines.length*4+5+4+eLines.length*4+6;
+    ensure(h);
+    doc.setFillColor(correct?OKC[0]:KOC[0],correct?OKC[1]:KOC[1],correct?OKC[2]:KOC[2]);
+    doc.rect(margin,y,2,h-3,"F");
+    doc.setFont("helvetica","bold"); doc.setFontSize(10);
+    doc.setTextColor(correct?OKC[0]:KOC[0],correct?OKC[1]:KOC[1],correct?OKC[2]:KOC[2]);
+    doc.text(correct?"[OK]":"[X]",margin+5,y+5);
+    doc.setTextColor(55,55,55); doc.text(sLines,margin+16,y+5);
+    let yy=y+5+sLines.length*4+2;
+    doc.setFont("helvetica","bold"); doc.setFontSize(9); doc.setTextColor(100,100,100);
+    doc.text(`Votre réponse : ${yourLab}`,margin+5,yy); yy+=4;
+    doc.setTextColor(40,100,60); doc.text(`Réponse attendue : ${goodLab}`,margin+5,yy); yy+=5;
+    doc.setFont("helvetica","italic"); doc.setFontSize(8.5); doc.setTextColor(90,90,90);
+    doc.text(eLines,margin+5,yy);
+    y+=h;
+  });
+
+  ensure(50);
+  doc.setFillColor(247,244,236); doc.rect(margin,y,pageW-2*margin,8,"F");
+  doc.setTextColor(...BLUE); doc.setFont("helvetica","bold"); doc.setFontSize(10);
+  doc.text("À retenir — le cadre général de l'exécution forcée",margin+3,y+5.5); y+=12;
+  const synth=[
+    "Acteurs : le JEX tranche les difficultés d'exécution (sans modifier le dispositif, R. 121-1) ; le commissaire de justice a le monopole de l'exécution forcée (L. 122-1) et un accès direct aux informations (L. 152-1 et L. 152-2).",
+    "Biens saisissables : principe du gage commun (2284 C. civ.) ; exceptions (biens vitaux, créances alimentaires, prestations sociales) et solde bancaire insaisissable égal au RSA (L. 162-2).",
+    "Conditions de la créance : actuelle, liquide (L. 111-6) et exigible ; seul un titre exécutoire de la liste exhaustive de l'art. L. 111-3 CPCE autorise l'exécution forcée (pas d'analogie)."
+  ];
+  doc.setFont("helvetica","normal"); doc.setFontSize(9); doc.setTextColor(60,60,60);
+  synth.forEach(t=>{ensure(8);const l=doc.splitTextToSize("•  "+t,pageW-2*margin-6);doc.text(l,margin+3,y);y+=l.length*4+2;});
+
+  footer();
+  const safe=(s)=>s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-zA-Z0-9]/g,"_");
+  const df=state.dateQuiz.toISOString().slice(0,10);
+  doc.save(`Attestation_M2_1b_Cadre_general_${safe(state.nom)}_${safe(state.prenom)}_${df}.pdf`);
+
+  state.pdfGenerated=true;
+  const b=document.getElementById("btn-pdf"); b.disabled=true; b.textContent="✓ PDF déjà téléchargé";
+  document.getElementById("note-after-pdf").style.display="block";
+}
+</script>
+</body>
+</html>
